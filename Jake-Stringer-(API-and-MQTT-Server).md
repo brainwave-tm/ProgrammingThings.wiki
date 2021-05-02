@@ -53,7 +53,47 @@ Jimp.read("./assets/rect_recognised.png", (rect_err, rect) => {
 })
 ```
 
-## MQTT and Node-RED ##
+## MQTT and Node-RED
 I set up a Node-RED instance running on my server: [Homesecurity Node-RED Flow](https://homesecurity.jakestringer.dev/).
 
 This has a plugin called [Aedes](https://flows.nodered.org/node/node-red-contrib-aedes) running on it, which enables MQTT functionality and allows us to send and receive commands through it.
+
+We created an MQTT singleton to use on my Express server, which enabled MQTT functionality to 'listen' to requests being sent through certain topics, and then called certain functions or subscribed to other topics:
+
+```javascript
+var mqtt = require('mqtt')
+
+class MQTTClient {
+    constructor() {
+        var options = {
+            clientId: (process.env.LOCAL === "true" ? "LOCAL_INSTANCE_" : "SERVER_INSTANCE_") + 'file_api',
+            username: process.env.BROKER_USERNAME,
+            password: process.env.BROKER_PASSWORD,
+            clean: true
+        }
+
+        this.client = mqtt.connect('mqtt://homesecurity.jakestringer.dev', options)
+
+        this.client.removeAllListeners();
+    }
+}
+
+module.exports = new MQTTClient();
+```
+
+And the message listener:
+```javascript
+client.on('message', function (topic, message, packet) {
+    console.log("Received information from client: ", topic, message.toString())
+    if (topic == enums.EVENT_TYPE.PI_ONLINE || topic == enums.EVENT_TYPE.ARM_SYSTEM) {
+        let event = new eventModel({type: topic, timestamp: Date.now(), value: message});
+        event.validate((err) => {
+            if (err) console.log("Error in message: " + err.message)
+            event.save()
+                .then(doc => console.log("Event Saved in DB: " + doc.toString()))
+                .catch(err => console.log("Error in saving: " + err.message))
+                .finally(() => console.log("Done"));
+        })
+    }
+});
+```
