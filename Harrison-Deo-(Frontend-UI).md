@@ -7,10 +7,10 @@ To connect to the API the URL's located in the '.env' file may need to be change
 The UI does all of the following:
 * Shows the latest image sent from the Raspberry Pi (the live camera feed)
 * Show the most recent events from the system including
-* * When the system is armed
-* * When the system is disarmed
-* * When the raspberry pi boots up and is ready
-* * When a face is detected (both a recognised face and an unauthorised face)
+  * When the system is armed
+  * When the system is disarmed
+  * When the raspberry pi boots up and is ready
+  * When a face is detected (both a recognised face and an unauthorised face)
 * Shows the status of the system (shows when the PI is online and whether the system is armed or not)
 * Allows the user to arm and disarm the system
 * Shows the 10 most recent detected faces in a grid
