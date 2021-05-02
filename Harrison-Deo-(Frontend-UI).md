@@ -10,6 +10,7 @@ The UI does all of the following:
   * When the system is armed
   * When the system is disarmed
   * When the raspberry pi boots up and is ready
+  * When the raspberry pi goes offline
   * When a face is detected (both a recognised face and an unauthorised face)
 * Shows the status of the system (shows when the PI is online and whether the system is armed or not)
 * Allows the user to arm and disarm the system
