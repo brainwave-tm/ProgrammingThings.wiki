@@ -18,3 +18,7 @@ The UI does all of the following:
 
 ## Screenshot of the UI
 ![](https://i.imgur.com/MSdRg79.png)
+
+## Enlarging Images
+All images in the events list and from the most recent faces can be enlarged by either clicking on the "view" button or by selecting the image. When you do so it should look like the image below:
+![](https://i.imgur.com/4TqldUC.png)
