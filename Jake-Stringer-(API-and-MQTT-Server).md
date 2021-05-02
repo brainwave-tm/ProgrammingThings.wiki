@@ -52,3 +52,7 @@ Jimp.read("./assets/rect_recognised.png", (rect_err, rect) => {
     img.blit(rect, left, top).print(font, (left + (width / 2)) - textWidth / 2, top - 40, name).write(path);
 })
 ```
+
+## MQTT and Node-RED ##
+I set up a Node-RED instance running on my server: [Homesecurity Node-RED Flow](https://homesecurity.jakestringer.dev/)
+This has a plugin called [Aedes](https://flows.nodered.org/node/node-red-contrib-aedes) running on it, which enables MQTT functionality and allows us to send and receive commands through it.
