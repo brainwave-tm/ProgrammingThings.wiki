@@ -7,7 +7,10 @@ To connect to the API the URL's located in the '.env' file may need to be change
 The front end will update every 5 seconds with the latest feed image, the latest events and the latest status's from the system as a whole.
 
 ### How MQTT has been integrated
-When the user decides to arm or disarm the system a post request is sent to the [backend API](Jake-Stringer-(API-and-MQTT-Server))
+When the user decides to arm or disarm the system a post request is sent to the [backend API](Jake-Stringer-(API-and-MQTT-Server)), from here the API will send an MQTT message to the topic 'ARM_SYSTEM' this will then be picked up by the Raspberry Pi.
+```javascript
+client.publish(EVENT_TYPE.ARM_SYSTEM, "ARM")
+```
 
 The UI does all of the following:
 * Shows the latest image sent from the Raspberry Pi (the live camera feed)
