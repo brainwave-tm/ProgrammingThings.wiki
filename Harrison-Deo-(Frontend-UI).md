@@ -15,3 +15,6 @@ The UI does all of the following:
 * Shows the status of the system (shows when the PI is online and whether the system is armed or not)
 * Allows the user to arm and disarm the system
 * Shows the 10 most recent detected faces in a grid
+
+## Screenshot of the UI
+![](https://i.imgur.com/MSdRg79.png)
