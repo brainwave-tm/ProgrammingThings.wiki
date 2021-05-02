@@ -11,6 +11,7 @@ When the user decides to arm or disarm the system a post request is sent to the 
 ```javascript
 client.publish(EVENT_TYPE.ARM_SYSTEM, "ARM")
 ```
+Web requests have ONLY been used for integration between the frontend and API, everything else is handles via the MQTT broker
 
 The UI does all of the following:
 * Shows the latest image sent from the Raspberry Pi (the live camera feed)
