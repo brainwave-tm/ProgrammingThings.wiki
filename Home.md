@@ -5,3 +5,4 @@
 ---
 ### Links to Individual Contributions
 - Jake Stringer (**Backend API and MQTT Service**) - [Link To Documentation](Jake-Stringer-(API-and-MQTT-Server))
+- Harrison Deo (**Frontend UI**) - [Link To Documentation](Harrison-Deo-(Frontend-UI))
