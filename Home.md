@@ -1,4 +1,7 @@
 # Programming Things Assignment 2
 ## Home Security System
-**Diagram of how the system works**
+### System Diagram
 ![Diagram](https://i.imgur.com/3eocyBa.png)
+---
+### Links to Individual Contributions
+- Jake Stringer (**Backend API and MQTT Service**) - Link To Documentation
