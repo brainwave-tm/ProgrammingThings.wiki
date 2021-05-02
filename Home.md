@@ -1,1 +1,2 @@
-Welcome to the ProgrammingThings wiki!
+# Programming Things Assignment 2
+## Home Security System
