@@ -2,12 +2,12 @@ My API is programmed in **Node Express** and uses **Node-RED** to host an MQTT b
 
 In order to allow the various components of the system to interact remotely (not on a local network, i.e. over the internet) I implemented a REST API using Node Express. With this I implemented three sets of RESTful routes:
 - Events (/api/events)
-    - GET / - A paginated endpoint returning all the latest events that have been sent to the system (the Pi turning on and off, the system being armed and disarmed, and faces being detected.
-    - GET /status - Returns the current status of the Pi (online/offline) and the current armed status (armed/disarmed).
+    - `GET /` - A paginated endpoint returning all the latest events that have been sent to the system (the Pi turning on and off, the system being armed and disarmed, and faces being detected.
+    - `GET /status` - Returns the current status of the Pi (online/offline) and the current armed status (armed/disarmed).
 - Feed
-    - GET /recent-faces - A paginated endpoint returning links to images of all recently detected faces.
+    - `GET /recent-faces` - A paginated endpoint returning links to images of all recently detected faces.
 - Upload
-    - POST /upload - Accepts a file, and a request body containing the result of the facial recognition functionality. It will then use the information to save the file either to the generic 'feed' image (if no face detected), or to a separate 'detected faces' directory if a face is detected.
+    - `POST /upload` - Accepts a file, and a request body containing the result of the facial recognition functionality. It will then use the information to save the file either to the generic 'feed' image (if no face detected), or to a separate 'detected faces' directory if a face is detected.
 
 ## The Upload Functionality (in depth)
 When a request is sent to the upload endpoint, it is first validated to ensure it has the right fields, using lines such as these:
