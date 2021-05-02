@@ -4,4 +4,4 @@
 ![Diagram](https://i.imgur.com/3eocyBa.png)
 ---
 ### Links to Individual Contributions
-- Jake Stringer (**Backend API and MQTT Service**) - Link To Documentation
+- Jake Stringer (**Backend API and MQTT Service**) - [Link To Documentation](Jake-Stringer-(API-and-MQTT-Server))
