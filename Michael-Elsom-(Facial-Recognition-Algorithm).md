@@ -1,3 +1,5 @@
+# How it works
+
 Please see the accompanying demonstration video for an explanation of the algorithm.
 
 # Installation of Prerequisites
